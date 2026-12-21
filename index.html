@@ -81,7 +81,7 @@ p{margin:0}
 .ph2{display:flex;align-items:center;gap:24px;padding:16px 16px 6px}
 .avw{position:relative;flex:none}
 .avw.n{padding-top:32px}
-.notebub{position:absolute;top:0;left:0;max-width:112px;background:var(--chip);border-radius:17px;padding:8px 13px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:1}
+.notebub{position:absolute;top:0;left:0;max-width:112px;margin-bottom:-14px;-background:var(--chip);border-radius:17px;padding:8px 13px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:1}
 .rt{flex:1;min-width:0}
 .uname{font-size:15px;margin-bottom:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stats2{display:flex;gap:24px}
@@ -112,8 +112,8 @@ p{margin:0}
 .notes{display:flex;gap:16px;padding:14px 16px 8px;overflow-x:auto;scrollbar-width:none;align-items:flex-end}
 .notes::-webkit-scrollbar{display:none}
 .nt{width:80px;flex:none;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:13px;color:var(--mute)}
-.nt .bub{background:var(--chip);color:var(--mute);border-radius:16px;padding:7px 11px;font-size:13px;line-height:1.3;max-width:100%;white-space:pre-line;margin-bottom:-14px;position:relative;z-index:1}
-.nt .bub[data-name="yudis"] {color:var(--fg)}
+.nt [data-name="yudis"] {color:var(--fg)}
+.nt .bub{background:var(--chip);color:var(--mute);border-radius:16px;padding:7px 11px;font-size:12px;line-height:1.3;max-width:100%;white-space:pre-line;margin-bottom:-14px;position:relative;z-index:1}
 .nt .av.md{width:68px;height:68px;font-size:25px}
 .nt .lb{margin-top:8px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sub{display:flex;align-items:baseline;padding:14px 16px 6px;font-size:16px;font-weight:700}
@@ -195,12 +195,8 @@ var NOTES=[
    Opsional: pv:"teks pratinjau" (mengganti pesan terakhir), t:"" (tanpa waktu),
    g:"nama anggota ke-2" (grup), img2:"foto anggota ke-2" */
 var CHATS=[
-  {n:"Partner",img:"",sub:"Active 5m ago",t:"2h",unread:1,seen:false,
+  {n:"yudis",img:"yudis pfp.jpg",sub:"Active 2h ago",t:"1y",unread:14,seen:false,
    m:[["d","Yesterday 9:14 PM"],["them","Did you get home?"],["me","Yeah, just now"],["them","Okay, get some rest"],["them","We're still on for tomorrow, right?"]]},
-  {n:"Bestie",img:"",sub:"Active 2h ago",t:"1d",unread:0,seen:true,
-   m:[["them","Hey, saw your latest post"],["me","Haha yeah it was so random"],["them","I like it though"],["me","Thanks 😆"]]},
-  {n:"Manager",img:"",sub:"Active yesterday",t:"3d",unread:0,seen:false,
-   m:[["them","Next week's schedule is in."],["me","Got it, thanks"]]}
 ];
 /* ===================== SELESAI EDIT ===================== */
 
