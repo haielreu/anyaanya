@@ -246,11 +246,20 @@ p{margin:0}
 .sth[data-h]{cursor:pointer}
 .sm video{object-fit:contain}
 .si{background-size:contain;background-repeat:no-repeat}
+
+/* INTRO PROFIL DI ATAS CHAT DM */
+.av.xxl{width:90px;height:90px;font-size:34px}
+.intro{align-self:stretch;display:flex;flex-direction:column;align-items:center;padding:30px 0 26px}
+.intro .in{font-size:20px;font-weight:600;margin-top:14px;text-align:center}
+.intro .iu{color:var(--mute);font-size:15px;margin-top:2px}
+.intro .ib{margin-top:16px;background:var(--chip);border-radius:10px;padding:9px 18px;font-weight:600}
+   
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="chats.js"></script>
+<script src="anya-post.js"></script>
 <script>
 window.onerror=function(m,u,l){var a=document.getElementById('app');a.innerHTML='<pre style="padding:16px;white-space:pre-wrap;color:#f55">Error in code:\n'+m+' (line '+l+')</pre>'};
 /* =====================================================
@@ -270,24 +279,6 @@ var U={
   insight:"",    // contoh: "140 views in the last 30 days. See insights"
   threads:""    // angka merah di pojok kanan atas profil ("" untuk menyembunyikan)
 };
-
-/* Format komentar:
-   ["username","isi komentar","waktu","jumlah suka",[balasan],disukaiPemilik,"fotoAvatar"]
-   Yang boleh dikosongkan di belakang: balasan, disukaiPemilik, fotoAvatar. Balasan memakai format yang sama. */
-var POSTS=[ // urutan: yang paling baru di atas
-  {img:"",e:"🌆",c:"linear-gradient(135deg,#667eea,#764ba2)",cap:"Evening in this city.",likes:"1,208",time:"2 days ago",
-   cm:[["bestie","So good!","1d","3",[["0_3any4w","Thanks 😆","1d","1"]],true],["college_friend","When are we going there again?","1d","1"]]},
-  {img:"",e:"☕",c:"linear-gradient(135deg,#c79081,#dfa579)",cap:"Coffee first, sanity later.",likes:"864",time:"4 days ago",
-   cm:[["bestie","Coffee again 😂","3d","2"]]},
-  {img:"",e:"🌙",c:"linear-gradient(135deg,#0f2027,#2c5364)",cap:"Can't sleep.",likes:"2,031",time:"1 week ago",cm:[]},
-  {img:"",e:"🎧",c:"linear-gradient(135deg,#ff9a9e,#fad0c4)",cap:"This song again.",likes:"540",time:"1 week ago",
-   cm:[["college_friend","Send me the playlist","6d","1"]]},
-  {img:"",e:"🌿",c:"linear-gradient(135deg,#11998e,#38ef7d)",cap:"Morning walk.",likes:"976",time:"2 weeks ago",cm:[]},
-  {img:"",e:"📚",c:"linear-gradient(135deg,#f6d365,#fda085)",cap:"So much homework.",likes:"423",time:"2 weeks ago",cm:[]},
-  {img:"",e:"🌧️",c:"linear-gradient(135deg,#4b6cb7,#182848)",cap:"Rain again.",likes:"1,502",time:"3 weeks ago",cm:[]},
-  {img:"",e:"🍜",c:"linear-gradient(135deg,#fc4a1a,#f7b733)",cap:"Dinner.",likes:"715",time:"3 weeks ago",cm:[]},
-  {img:"",imgs:["foto1.jpg","foto2.jpg","foto3.jpg"],e:"🌆",c:"linear-gradient(135deg,#667eea,#764ba2)",cap:"Evening in this city.",likes:"3,320",time:"1 month ago",cm:[]}
-];
 
 /* Catatan teman di atas daftar DM: n=nama, txt=isi catatan, img=foto (boleh kosong) */
 var NOTES=[
@@ -473,7 +464,7 @@ function draw(){
     if(t==="dm")go("inbox");else{stack=[[t]];draw();window.scrollTo(0,0)}
   }});
 }
-/* ===== LOGIN + SLIDE FOTO (tempel tepat di atas baris draw(); paling bawah) ===== */
+/* LOGIN + SLIDE FOTO */
 /* Pengaturan login. on:false = langsung buka akun tanpa login */
 var LOGIN={
   on:true,
@@ -555,8 +546,8 @@ function draw(){
     if(t==="dm")go("inbox");else{stack=[[t]];draw();window.scrollTo(0,0)}
   }});
      }
-/* ===== LOGIN MODEL KODE EMAIL (tempel tepat di atas baris draw(); paling bawah, setelah kode login sebelumnya) ===== */
-LOGIN.email=LOGIN.email||"a*******b@gmail.com"; /* tulisan email yang disamarkan, boleh diganti */
+/* LOGIN MODEL KODE EMAIL */
+LOGIN.email=LOGIN.email||"a*******j@gmail.com"; 
 if(LOGIN.hint==="Use the username and code from the author.")LOGIN.hint="Use the code from the author.";
 P.refresh='<path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 3v6h-6"/>';
 function loginView(){
@@ -576,7 +567,7 @@ function loginView(){
     else{document.getElementById("lfd").className="fld bad";document.getElementById("le").textContent="That code isn’t right. Please try again."}
   };
 }
-/* ===== BERANDA YUDIS, VIDEO, SOROTAN, PIN, LIKE (tempel tepat di atas baris draw(); paling bawah) ===== */
+/* BERANDA YUDIS, VIDEO, SOROTAN, PIN, LIKE */
 var ACC={me:{u:U,posts:POSTS},y:{u:Y,posts:YPOSTS,off:true}};
 var LK={},SV=null;
 YPOSTS.forEach(function(p){if(p.imgs&&p.imgs.length&&!p.img)p.img=p.imgs[0]});
@@ -768,7 +759,6 @@ function home(){
   YPOSTS.forEach(function(_,i){h+=postBlock("y",i,false)});
   return h;
 }
-/* Rasio: foto dan video di feed mengikuti rasio aslinya (batas 4:5 sampai 1.91:1), selebihnya dipotong */
 function adaptPhotos(){
   app.querySelectorAll("article > .photo").forEach(function(el){
     var m=/url\(['"]?([^'")]+)/.exec(el.getAttribute("style")||"");if(!m)return;
@@ -789,6 +779,20 @@ if(!app._d2){
 }
 var _draw=draw;
 draw=function(){_draw();adaptPhotos()};
+   
+function chat(i){
+  var c=CHATS[i];c.unread=0;
+  var h=bar(backBtn()+'<div class="hd">'+av(c,"xs")+'<div><b>'+esc(c.n)+'</b><span class="s">'+esc(c.sub||"")+'</span></div></div>'+ic("call")+ic("video"),true);
+  h+='<div class="msgs"><div class="intro">'+av(c,"xxl")+'<div class="in">'+esc(c.n)+'</div><div class="iu">'+esc(c.u||c.n)+' · Instagram</div><div class="ib"'+(c.p?' data-p="'+esc(c.p)+'"':'')+'>View profile</div></div>';
+  c.m.forEach(function(m){h+=m[0]==="d"?'<div class="day">'+esc(m[1])+'</div>':msgHTML(m)});
+  if(c.seen&&c.m[c.m.length-1][0]==="me")h+='<div class="seen">Seen</div>';
+  h+='</div><div class="inp"><div><span class="cam">'+ic("cam")+'</span><span class="sp">Message...</span>'+ic("mic")+ic("img")+'</div></div>';
+  return h;
+}
+if(!app._d3){
+  app._d3=1;
+  app.addEventListener("click",function(ev){var e=ev.target.closest(".ib[data-p]");if(e&&e.dataset.p==="y")go("y")});
+       }
 draw();
 </script>
 </body>
