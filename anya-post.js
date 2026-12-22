@@ -15,3 +15,11 @@ var POSTS=[ // urutan: yang paling baru di atas
   {img:"",e:"🍜",c:"linear-gradient(135deg,#fc4a1a,#f7b733)",cap:"Dinner.",likes:"715",time:"3 weeks ago",cm:[]},
   {img:"",imgs:["foto1.jpg","foto2.jpg","foto3.jpg"],e:"🌆",c:"linear-gradient(135deg,#667eea,#764ba2)",cap:"Evening in this city.",likes:"3,320",time:"1 month ago",cm:[]}
 ];
+
+var HIGH=[
+  {t:"random",img:"",e:"🚲",items:[
+    {c:"linear-gradient(135deg,#0f2027,#2c5364)",e:"🌌",time:"40w"},
+    {c:"linear-gradient(135deg,#434343,#000)",e:"🛣️",time:"40w"},
+    {video:"story1.mp4",img:"",c:"linear-gradient(135deg,#f12711,#f5af19)",e:"🎬",time:"40w"}]},
+  {t:"Trips",img:"",e:"⛰️",items:[{c:"linear-gradient(135deg,#56ab2f,#a8e063)",e:"⛰️",time:"12w"}]}
+];
