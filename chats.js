@@ -1,5 +1,5 @@
 var CHATS=[
-  {n:"yudis",img:"yudis pfp.jpg",sub:"Active 2h ago",t:"1y",unread:14,seen:false,
+  {n:"yudis",p:"y",u:"yudis.wav",joined:"Feb 2024",img:"yudis pfp.jpg",sub:"Active 2h ago",t:"1y",unread:14,seen:false,
    m:[
      ["d","21/6/2024 7:14 PM"],
      ["me", "haloo tira"],
