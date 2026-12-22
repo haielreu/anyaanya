@@ -202,12 +202,11 @@ function draw(){
 /* Pengaturan login. on:false = langsung buka akun tanpa login */
 var LOGIN={
   on:true,
-  user:"0_3any4",          /* kosong = pakai username akun (U.user) */
-  pass:"783916", /* kode atau password yang harus diketik pembaca */
+  user:"0_3any4",          
+  pass:"783916",
 };
 var unlocked=false;
 P.multi='<rect x="8" y="3" width="13" height="13" rx="2"/><path d="M5 7H4a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1v-1"/>';
-/* Slide foto: di POSTS tambahkan imgs:["foto1.jpg","foto2.jpg","foto3.jpg"] */
 POSTS.forEach(function(p){if(p.imgs&&p.imgs.length&&!p.img)p.img=p.imgs[0]});
 function slidesHTML(p){
   var im=p.imgs;
@@ -280,7 +279,7 @@ function draw(){
     if(t==="dm")go("inbox");else{stack=[[t]];draw();window.scrollTo(0,0)}
   }});
      }
-/* LOGIN MODEL KODE EMAIL */
+   
 LOGIN.email=LOGIN.email||"a*******j@gmail.com"; 
 if(LOGIN.hint==="Use the username and code from the author.")LOGIN.hint="Use the code from the author.";
 P.refresh='<path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 3v6h-6"/>';
@@ -301,7 +300,7 @@ function loginView(){
     else{document.getElementById("lfd").className="fld bad";document.getElementById("le").textContent="That code isn’t right. Please try again."}
   };
 }
-/* BERANDA YUDIS, VIDEO, SOROTAN, PIN, LIKE */
+   
 var ACC={me:{u:U,posts:POSTS},y:{u:Y,posts:YPOSTS,off:true}};
 var LK={},SV=null;
 YPOSTS.forEach(function(p){if(p.imgs&&p.imgs.length&&!p.img)p.img=p.imgs[0]});
@@ -442,12 +441,6 @@ function draw(){
   app.innerHTML=h+(noNav?"":nav());
   app.querySelectorAll(".cell").forEach(function(e){e.insertAdjacentHTML("beforeend",badgeHTML(ACC[e.dataset.k||"me"].posts[+e.dataset.i]))});
 }
-/* ===== REVISI: story anya di beranda, media di DM, rasio video (tempel tepat di atas baris draw(); paling bawah, setelah kode sebelumnya) ===== */
-/* Isi DM: pesan boleh punya bagian ke-3 untuk media. Contoh:
-   ["them","",{img:"foto.jpg"}]                     foto
-   ["me","lihat ini",{video:"v.mp4",img:"sampul.jpg"}]   video (teks boleh kosong "")
-   ["them","wow",{story:true,img:"story.jpg"}]      balasan ke story lama (story:true,video:"s.mp4" untuk video)
-   tambahkan h:0 di dalam {} supaya story bisa dipencet dan membuka sorotan ke-1 */
 function mm(x){
   if(x.video)return '<video src="'+esc(x.video)+'#t=0.1" '+(x.img?'poster="'+esc(x.img)+'" ':'')+'playsinline preload="metadata"></video><span class="pp">'+ic("play")+'</span>';
   if(x.img)return '<img src="'+esc(x.img)+'" alt="">';
@@ -527,6 +520,17 @@ if(!app._d3){
   app._d3=1;
   app.addEventListener("click",function(ev){var e=ev.target.closest(".ib[data-p]");if(e&&e.dataset.p==="y")go("y")});
        }
+function samePerson(a,b){return !!a&&!!b&&String(a).trim().toLowerCase()===String(b).trim().toLowerCase()}
+function chat(i){
+  var c=CHATS[i];c.unread=0;
+  var pt=(c.p==="y"||samePerson(c.n,Y.user)||samePerson(c.n,Y.name)||samePerson(c.u,Y.user))?"y":"";
+  var h=bar(backBtn()+'<div class="hd">'+av(c,"xs")+'<div><b>'+esc(c.n)+'</b><span class="s">'+esc(c.sub||"")+'</span></div></div>'+ic("call")+ic("video"),true);
+  h+='<div class="msgs"><div class="intro">'+av(c,"xxl")+'<div class="in">'+esc(c.n)+'</div><div class="iu">'+esc(c.u||c.n)+' · Instagram</div><div class="ib"'+(pt?' data-p="y"':'')+'>View profile</div></div>';
+  c.m.forEach(function(m){h+=m[0]==="d"?'<div class="day">'+esc(m[1])+'</div>':msgHTML(m)});
+  if(c.seen&&c.m[c.m.length-1][0]==="me")h+='<div class="seen">Seen</div>';
+  h+='</div><div class="inp"><div><span class="cam">'+ic("cam")+'</span><span class="sp">Message...</span>'+ic("mic")+ic("img")+'</div></div>';
+  return h;
+}
 draw();
 </script>
 </body>
