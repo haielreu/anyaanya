@@ -1,1 +1,41 @@
+:root{--bg:#fff;--fg:#262626;--mute:#737373;--line:#dbdbdb;--blue:#0095f6;--bubble:#efefef;--chip:#efefef;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1014;--fg:#f5f5f5;--mute:#a8a8a8;--line:#2a2f34;--bubble:#25292e;--chip:#25292e;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+#app{max-width:480px;margin:0 auto;min-height:100vh;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(54px + env(safe-area-inset-bottom,0px))}
+#app.nonav{padding-bottom:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid var(--blue)}
+svg{display:block}
+p{margin:0}
+.sp{flex:1}
+.mute{color:var(--mute)}
 
+/* ikon */
+.ico{position:relative;display:inline-block;width:26px;height:26px;flex:none}
+.ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico.on svg{stroke-width:2.6}
+.ico.red svg{fill:#ff3040;stroke:#ff3040}
+.badge{position:absolute;top:-6px;right:-8px;background:#ff3040;color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--bg);line-height:1}
+.ver{width:15px;height:15px;display:inline-block;vertical-align:-2px;margin-left:4px}
+
+/* bar atas */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;gap:20px;height:52px;padding:0 16px}
+.bar.line{border-bottom:1px solid var(--line)}
+.logo{font:italic 700 29px "Snell Roundhand","Brush Script MT","Segoe Script",cursive;letter-spacing:.5px}
+.ttl{font-size:17px;font-weight:700}
+.ttl2{font-size:17px;font-weight:600}
+.ttl2.big{font-size:19px;font-weight:700}
+.ttl2 .ico{width:20px;height:20px;vertical-align:-5px;margin-left:4px}
+.ctr{flex:1;text-align:center}
+
+/* avatar */
+.av{border-radius:50%;background-size:cover;background-position:center;color:#fff;font-weight:700;display:grid;place-items:center;flex:none}
+.av.xxs{width:16px;height:16px;font-size:8px}
+.av.xs{width:34px;height:34px;font-size:14px}
+.av.sm{width:38px;height:38px;font-size:15px}
+.av.md{width:58px;height:58px;font-size:22px}
+.av.xl{width:84px;height:84px;font-size:30px}
