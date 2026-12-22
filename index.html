@@ -531,6 +531,100 @@ function chat(i){
   h+='</div><div class="inp"><div><span class="cam">'+ic("cam")+'</span><span class="sp">Message...</span>'+ic("mic")+ic("img")+'</div></div>';
   return h;
 }
+/* ===== REVISI BESAR (tempel tepat di atas baris draw(); paling bawah, setelah kode sebelumnya) =====
+   Di CHATS: joined:"Feb 2024" (tulisan Joined di intro), u:"username", p:"y".
+   Pesan balasan: ["me","dis bales dong",{reply:{t:"pesan yang dibalas",by:"me"}}]  (by:"me" = membalas pesan sendiri, by:"them" = membalas pesan dia) */
+P.add='<path d="M12 4v16M4 12h16"/>';
+P.person='<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>';
+P.shield='<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M12 15s-3-2-3-4a1.700 1.700 0 013-1 1.700 1.700 0 013 1c0 2-3 4-3 4z" fill="currentColor"/>';
+P.block='<circle cx="12" cy="12" r="9"/><path d="M5.600 5.600l12.800 12.800"/>';
+P.sticker='<path d="M4 6a3 3 0 013-3h10a3 3 0 013 3v7l-7 8H7a3 3 0 01-3-3z"/><path d="M20 13h-4a3 3 0 00-3 3v5"/>';
+var CURC=null;
+function nav(){
+  var top=stack[stack.length-1][0],root=stack[0][0],act=(top==="inbox")?"dm":root,n=unread();
+  var meAv=av(U,"xs").replace('class="av xs"','class="av '+(act==="me"?'on':'')+'"');
+  var pl=function(inner,on){return '<span class="pl'+(on?' on':'')+'">'+inner+'</span>'};
+  return '<div class="nav">'
+   +'<button data-t="home" aria-label="Home">'+pl(ic("home",act==="home"?"on":""),act==="home")+'</button>'
+   +'<button aria-label="Reels">'+pl(ic("reels"))+'</button>'
+   +'<button'+(act==="dm"?'':' data-t="dm"')+' aria-label="Messages">'+pl('<span class="ico'+(act==="dm"?' on':'')+'"><svg viewBox="0 0 24 24">'+P.send+'</svg>'+(n?'<span class="badge">'+n+'</span>':'')+'</span>',act==="dm")+'</button>'
+   +'<button aria-label="Search">'+pl(ic("search"))+'</button>'
+   +'<button data-t="me" aria-label="Profile">'+pl(meAv)+'</button></div>';
+}
+function home(){
+  var h=bar(ic("add")+'<span class="ctr ttl2"><span class="logo">Instagram</span>'+ic("chev")+'</span>'+ic("heart"));
+  h+='<div class="stories2"><div class="st2"><div class="stw">'+av(U,"md")+'<span class="plus">+</span></div>Your story</div></div>';
+  YPOSTS.forEach(function(_,i){h+=postBlock("y",i,false)});
+  return h;
+}
+function postBlock(k,i,full){
+  var a=ACC[k],p=a.posts[i],u=a.u,on=!!LK["p:"+k+":"+i],n=a.off?0:totalCm(p);
+  return '<article data-k="'+k+'" data-i="'+i+'"><div class="row'+(k==="y"?' ah':'')+'">'+av(u,"xs")+'<div class="sp"><b>'+esc(u.user)+'</b>'+(u.verified?VER:'')+'</div>'+ic("dots")+'</div>'
+   +mediaHTML(p)
+   +'<div class="acts"><button class="lkp acb" aria-label="Like">'+ic("heart",on?"red":"")+'<span class="lcn">'+lkn(p.likes,on)+'</span></button>'
+   +(a.off?'':'<button class="cbtn acb" data-i="'+i+'" aria-label="Comments">'+ic("cmt")+'<span>'+nf(n)+'</span></button>')
+   +'<button class="acb" aria-label="Share">'+ic("send")+'</button><span class="sp"></span>'+ic("save")+dotsHTML(p)+'</div>'
+   +'<div class="pad"><p><b>'+esc(u.user)+'</b> '+esc(p.cap)+'</p>'
+   +(a.off?'<p class="mute">Comments are turned off for this post.</p>':(n&&full?'<button class="more cbtn" data-i="'+i+'">'+(n===1?'View 1 comment':'View all '+n+' comments')+'</button>':''))
+   +'<p class="time">'+esc(p.time)+'</p></div></article>';
+}
+function likePost(art){
+  var k=art.dataset.k,i=art.dataset.i,on=LK["p:"+k+":"+i]=!LK["p:"+k+":"+i];
+  art.querySelector(".lkp .ico").classList.toggle("red",on);
+  art.querySelector(".lcn").textContent=lkn(ACC[k].posts[i].likes,on);
+}
+function msgHTML(m){
+  var me=m[0]==="me",side=me?" me":"",x=m[2]||null,t=m[1]||"",h="",c=CURC||{n:""};
+  if(x&&x.reply){
+    var by=x.reply.by==="me";
+    h+='<div class="rq'+side+'"><span class="srl">'+esc(x.label||(me?(by?"You replied to yourself":"You replied to "+c.n):(by?c.n+" replied to you":c.n+" replied to themselves")))+'</span><div class="rqb">'+esc(x.reply.t||"")+'</div></div>';
+  }
+  if(x&&x.story)h+='<div class="sr'+side+'"><span class="srl">'+esc(x.label||(me?"You replied to their story":"Replied to your story"))+'</span><div class="sth"'+(x.h!=null?' data-h="'+x.h+'"':'')+'>'+storyThumb(x)+'</div></div>';
+  else if(x&&(x.img||x.video||x.e||x.c))h+='<div class="mm'+(x.video?' mv':'')+side+'">'+mm(x)+'</div>';
+  if(t)h+='<div class="m'+side+'">'+esc(t)+'</div>';
+  return h;
+}
+function chat(i){
+  var c=CHATS[i];c.unread=0;CURC=c;
+  var pt=(c.p==="y"||samePerson(c.n,Y.user)||samePerson(c.n,Y.name)||samePerson(c.u,Y.user))?"y":"";
+  var un=c.u||(pt==="y"?Y.user:c.n);
+  var h=bar(backBtn()+'<div class="hd">'+av(c,"xs")+'<div><b>'+esc(c.n)+'</b><span class="s">'+esc(c.sub||"")+'</span></div></div>'+ic("call")+ic("video"),true);
+  h+='<div class="msgs"><div class="intro">'+av(c,"xxl")+'<div class="in">'+esc(c.n)+'</div><div class="iu">'+esc(un)+' · '+(c.joined?'Joined '+esc(c.joined):'Instagram')+'</div>'
+   +'<div class="acs"><div class="ac ib"'+(pt?' data-p="y"':'')+'>'+ic("person")+'Profile</div><div class="ac">'+ic("shield")+'Safety tips</div><div class="ac">'+ic("block")+'Block</div></div></div>';
+  c.m.forEach(function(m){h+=m[0]==="d"?'<div class="day">'+esc(m[1])+'</div>':msgHTML(m)});
+  if(c.seen&&c.m[c.m.length-1][0]==="me")h+='<div class="seen">Seen</div>';
+  h+='</div><div class="inp"><div><span class="cam">'+ic("cam")+'</span><span class="sp">Message...</span>'+ic("mic")+ic("img")+ic("sticker")+'</div></div>';
+  return h;
+}
+function loginView(){
+  app.className="nonav";
+  app.innerHTML='<div class="lc"><div class="bk">'+ic("back")+'</div><h1>Check your email</h1>'
+   +'<p class="d">We sent a code to '+esc(LOGIN.email)+'. Enter that code to confirm your account.</p>'
+   +'<form id="lf" autocomplete="off"><div class="fld" id="lfd"><label for="lc">Enter code</label>'
+   +'<input id="lc" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"'+(/^\d+$/.test(String(LOGIN.pass))?' inputmode="numeric"':'')+'></div>'
+   +'<p class="err" id="le"></p>'
+   +'<div class="rs">'+ic("refresh")+'<span>It can take a few minutes to get this code. <span class="lk">Get a new code</span></span></div>'
+   +'<button class="b1" type="submit">Continue</button><div class="b2">Try another way</div></form>'
+   +'<p class="hint">'+esc(LOGIN.hint||"")+'</p></div>';
+  var inp=document.getElementById("lc");
+  document.getElementById("lf").onsubmit=function(e){
+    e.preventDefault();
+    if(inp.value.trim().toLowerCase()===String(LOGIN.pass).toLowerCase()){
+      app.className="nonav";
+      app.innerHTML='<div class="spl"><span class="logo">Instagram</span><i class="spn"></i></div>';
+      setTimeout(function(){unlocked=true;stack=[[START]];draw();window.scrollTo(0,0);app.classList.add("fi");setTimeout(function(){app.classList.remove("fi")},500)},1800);
+    }else{document.getElementById("lfd").className="fld bad";document.getElementById("le").textContent="That code isn’t right. Please try again."}
+  };
+}
+function draw(){
+  if(LOGIN.on&&!unlocked){loginView();return}
+  var s=stack[stack.length-1],v=s[0],h;
+  if(v==="home")h=home();else if(v==="me")h=me();else if(v==="y")h=yprofile();else if(v==="post")h=postView(s[1],s[2]);else if(v==="comments")h=commentsView(s[1]);else if(v==="inbox")h=inbox();else h=chat(s[1]);
+  var noNav=(v==="chat");
+  app.className=noNav?"nonav":"";
+  app.innerHTML=h+(noNav?"":nav());
+  app.querySelectorAll(".cell").forEach(function(e){e.insertAdjacentHTML("beforeend",badgeHTML(ACC[e.dataset.k||"me"].posts[+e.dataset.i]))});
+     }
 draw();
 </script>
 </body>
