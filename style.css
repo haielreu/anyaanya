@@ -246,3 +246,5 @@ p{margin:0}
 /*TOMBOL VIEW PROFILE BISA DIPENCET */
 .intro .ib[data-p]{cursor:pointer}
 .intro .ib[data-p]:active{opacity:.6}
+
+body{background:red!important}
