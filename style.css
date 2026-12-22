@@ -279,3 +279,11 @@ p{margin:0}
 /* ===== SOROTAN DI PROFIL ANYA (tempel di paling bawah bagian CSS / style.css) ===== */
 .hlm{width:70px;flex:none;text-align:center;font-size:13px}
 .hlm span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ===== STORY YUDIS DI BERANDA (tempel di paling bawah bagian CSS / style.css) ===== */
+.sty{display:block}
+.stw.rg{width:70px;height:70px;padding:3px;border-radius:50%;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.stw.rg.seen{background:var(--line)}
+.stw.rg .av{width:100%;height:100%;border:3px solid var(--bg);font-size:24px}
+.stw .bd2{position:absolute;right:-3px;bottom:-1px;width:26px;height:26px;border-radius:50%;background:#e1306c;border:2px solid var(--bg);display:grid;place-items:center;color:#fff}
+.bd2 .ico{width:14px;height:14px}
