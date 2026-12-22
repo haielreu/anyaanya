@@ -663,6 +663,41 @@ if(!app._d5){
   app._d5=1;
   app.addEventListener("click",function(ev){var e=ev.target.closest(".hlm");if(e)openStory(+e.dataset.h,true)});
 }
+/* ===== LONCENG + TITIK TIGA DI PROFIL YUDIS, STORY YUDIS DI BERANDA (tempel tepat di atas baris draw(); paling bawah, setelah kode sebelumnya) =====
+   Isi story yudis di beranda: otomatis memakai sorotan pertamanya (YHIGH[0]).
+   Mau isi sendiri? Buat var YSTORY=[{img:"foto.jpg",time:"2h"},{video:"cerita.mp4",time:"1h"}]; di bagian data. */
+var YSEEN=false,YSTORYBADGE=true; /* YSTORYBADGE=false menghilangkan lencana hati pink */
+P.bell='<path d="M6 17v-5a6 6 0 0112 0v5l1.500 2h-15z"/><path d="M10 21a2 2 0 004 0"/>';
+function ystory(){return (typeof YSTORY!=="undefined"&&YSTORY.length)?YSTORY:(YHIGH.length?YHIGH[0].items:[])}
+function HL(){
+  if(SV&&SV.m==="s")return [{t:Y.user,img:Y.img,items:ystory()}];
+  return (SV&&SV.m)?(typeof HIGH!=="undefined"?HIGH:[]):YHIGH;
+}
+function home(){
+  var h=bar(ic("add")+'<span class="ctr ttl2"><span class="logo">Instagram</span>'+ic("chev")+'</span>'+ic("heart"));
+  h+='<div class="stories2"><div class="st2"><div class="stw">'+av(U,"md")+'<span class="plus">+</span></div>Your story</div>';
+  if(ystory().length)h+='<button class="st2 sty"><div class="stw rg'+(YSEEN?' seen':'')+'">'+av(Y,"md")+(YSTORYBADGE?'<span class="bd2">'+ic("heart")+'</span>':'')+'</div>'+esc(Y.user)+'</button>';
+  h+='</div>';
+  YPOSTS.forEach(function(_,i){h+=postBlock("y",i,false)});
+  return h;
+}
+function yprofile(){
+  var h=bar(backBtn()+'<span class="ctr ttl2" style="padding-left:46px">'+esc(Y.user)+(Y.verified?VER:'')+'</span>'+ic("bell")+ic("dots"));
+  h+='<div class="ph2"><div class="avw">'+av(Y,"xl")+'</div><div class="rt"><div class="uname">'+esc(Y.user)+'</div><div class="stats2"><div><b>'+YPOSTS.length+'</b><span>posts</span></div><div><b>'+esc(Y.followers)+'</b><span>followers</span></div><div><b>'+esc(Y.following)+'</b><span>following</span></div></div></div></div>';
+  h+='<div class="info"><p class="nm">'+esc(Y.name)+'</p><p>'+esc(Y.bio)+'</p></div>';
+  h+='<div class="btns"><div>Following '+ic("chev")+'</div><div data-go="inbox">Message</div></div>';
+  if(YHIGH.length){h+='<div class="hl2">';YHIGH.forEach(function(x,j){h+='<button class="hlc" data-h="'+j+'"><div class="hc2"><div style="'+(x.img?bgi(x.img):'')+'">'+(x.img?'':(x.e||''))+'</div></div><span>'+esc(x.t)+'</span></button>'});h+='</div>'}
+  h+='<div class="tabs"><span class="on">'+ic("grid")+'</span><span>'+ic("reels")+'</span><span>'+ic("repost")+'</span><span>'+ic("tag")+'</span></div><div class="grid">';
+  YPOSTS.map(function(_,i){return i}).sort(function(a,b){return (!!YPOSTS[b].pin)-(!!YPOSTS[a].pin)||a-b}).forEach(function(i){h+='<button class="cell" data-i="'+i+'" data-k="y" aria-label="Open post">'+pic(YPOSTS[i],"photo")+'</button>'});
+  return h+'</div>';
+}
+if(!app._d7){
+  app._d7=1;
+  app.addEventListener("click",function(ev){
+    var e=ev.target.closest(".sty");
+    if(e){YSEEN=true;var r=e.querySelector(".stw");if(r)r.classList.add("seen");openStory(0,"s")}
+  });
+}
 draw();
 </script>
 </body>
