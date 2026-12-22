@@ -659,6 +659,10 @@ function me(){
   POSTS.forEach(function(p,i){h+='<button class="cell" data-i="'+i+'" aria-label="Open post '+(i+1)+'">'+pic(p,"photo")+'</button>'});
   return h+'</div>';
 }
+if(!app._d3){
+  app._d3=1;
+  app.addEventListener("click",function(ev){var e=ev.target.closest(".ib[data-p]");if(e&&e.dataset.p==="y")go("y")});
+}
 if(!app._d5){
   app._d5=1;
   app.addEventListener("click",function(ev){var e=ev.target.closest(".hlm");if(e)openStory(+e.dataset.h,true)});
