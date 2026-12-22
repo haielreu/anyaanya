@@ -19,3 +19,8 @@ var YHIGH=[
     {video:"story1.mp4",img:"",c:"linear-gradient(135deg,#f12711,#f5af19)",e:"🎬",time:"40w"}]},
   {t:"Trips",img:"",e:"⛰️",items:[{c:"linear-gradient(135deg,#56ab2f,#a8e063)",e:"⛰️",time:"12w"}]}
 ];
+
+var YSTORY=[
+  {img:"story-baru.jpg",time:"2h"},
+  {video:"cerita.mp4",time:"1h"}
+];
