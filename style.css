@@ -275,3 +275,7 @@ p{margin:0}
 @keyframes rot{to{transform:rotate(360deg)}}
 .fi{animation:fin .45s ease}
 @keyframes fin{from{opacity:0}to{opacity:1}}
+
+/* ===== SOROTAN DI PROFIL ANYA (tempel di paling bawah bagian CSS / style.css) ===== */
+.hlm{width:70px;flex:none;text-align:center;font-size:13px}
+.hlm span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
