@@ -246,3 +246,32 @@ p{margin:0}
 /*TOMBOL VIEW PROFILE BISA DIPENCET */
 .intro .ib[data-p]{cursor:pointer}
 .intro .ib[data-p]:active{opacity:.6}
+
+/* ===== REVISI BESAR: beranda, nav, bubble chat, balasan, angka like, loading, intro DM (tempel di paling bawah bagian CSS) ===== */
+.nav button{padding:8px 4px}
+.pl{display:block;padding:6px 16px;border-radius:20px}
+.pl.on{background:var(--chip)}
+.st2{color:var(--fg)}
+.stw .plus{background:var(--fg);color:var(--bg)}
+.acts{gap:20px}
+.acts .acb{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}
+.m.me{background:linear-gradient(180deg,#8a2be2 0%,#6c3cf6 50%,#1d6bff 100%);background-attachment:fixed;color:#fff}
+.rq{align-self:flex-start;display:flex;flex-direction:column;gap:6px;margin-top:8px;max-width:75%}
+.rq.me{align-self:flex-end;align-items:flex-end}
+.rqb{position:relative;background:var(--chip);color:var(--mute);border-radius:20px;padding:9px 15px;word-wrap:break-word;white-space:pre-line}
+.rq.me .rqb{margin-right:10px}
+.rq.me .rqb::after,.rq:not(.me) .rqb::before{content:"";position:absolute;top:0;bottom:0;width:3px;border-radius:2px;background:#555}
+.rq.me .rqb::after{right:-10px}
+.rq:not(.me){padding-left:10px}
+.rq:not(.me) .rqb::before{left:-10px}
+.intro .acs{display:flex;gap:34px;margin-top:22px}
+.intro .ac{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px}
+.intro .ac .ico{width:28px;height:28px}
+.intro .ac.ib{background:none;padding:0;margin-top:0;border-radius:0;font-weight:400}
+.inp .cam{background:linear-gradient(135deg,#4aa3ff,#6a4dff)}
+.spl{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.spl .logo{font-size:46px}
+.spn{display:block;width:34px;height:34px;border-radius:50%;margin-top:28px;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.fi{animation:fin .45s ease}
+@keyframes fin{from{opacity:0}to{opacity:1}}
