@@ -1,5 +1,5 @@
 /* ----- AKUN YUDIS (tampil di beranda dan di profilnya) ----- */
-var Y={user:"yudis",name:"Yudis",verified:false,bio:"Bio yudis di sini\nBaris kedua bio",followers:"1,024",following:"312",img:"yudis pfp.jpg"};
+var Y={user:"yudis.wav",name:"yudis",verified:false,bio:"Bio yudis di sini\nBaris kedua bio",followers:"1,024",following:"312",img:"yudis pfp.jpg"};
 /* Postingan yudis (komentar otomatis nonaktif).
    Tambahan: video:"nama.mp4" (img = gambar sampul video), pin:true (disematkan), imgs:["a.jpg","b.jpg"] (slide).
    Postingan anya (POSTS) juga boleh pakai video:"clip.mp4". */
