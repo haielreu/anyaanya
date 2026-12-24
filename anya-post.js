@@ -66,9 +66,35 @@ var POSTS=[
    ["yudis.wav", "semangat perform nyanyan", "160w", "", [], true, "yudis pfp.jpg"]
    ]},
   
-  {img:"z-post-", cap:"Dinner.",likes:"715",time:"3 weeks ago",cm:[]},
+  {img:"z-post-150923.jpg", cap:"calon arsitek gambarnya harus gokil",likes:"1",time:"September 15, 2023",
+   cm:[
+   ["yudis.wav", "eren ya itu", "167w", "",
+    [
+      ["0_3any4", "mulai eran eren", "167w", "1", [], false, "anya pfp.jpg"]
+    ],
+    false, "yudis pfp.jpg"]
+   ]},
   
-  {img:"",imgs:["foto1.jpg","foto2.jpg","foto3.jpg"],e:"🌆",c:"linear-gradient(135deg,#667eea,#764ba2)",cap:"Evening in this city.",likes:"3,320",time:"1 month ago",cm:[]}
+  {img:"z-post-310823.jpg",cap:"meowing",likes:"1",time:"August 31, 2023",
+   cm:[
+   ["yudis.wav", "mutual roblok mau ga nya", "169w", "",
+    [
+      ["0_3any4", "gas ajaa", "169w", "1", [], false, "anya pfp.jpg"]
+    ],
+    false, "yudis pfp.jpg"]
+   ]},
+
+  {img:"z-post-190823.jpg", cap:"gw cekek lu", likes:"1", time:"August 19, 2023",
+   cm:[
+   ["yudis.wav", "kenapa dicekek?", "171w", "", 
+    [
+      ["0_3any4", "salah sendiri lucu", "171w", "", [], false, "anya pfp.jpg"]
+    ],
+    false, "yudis pfp.jpg"]
+  ]},
+
+  {img:
+  
 ];
 
 var HIGH=[
