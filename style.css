@@ -294,7 +294,7 @@ p{margin:0}
 /* ===== GRID PROFIL 4:5 (tempel di paling bawah bagian CSS / style.css) ===== */
 .cell .photo{aspect-ratio:4/5}
 
-/* ===== PERBAIKAN FOTO PROFIL KOMENTAR (tempel di paling bawah bagian CSS / style.css) ===== */
-.av.sm{flex:none;margin-top:0;border-radius:50%;overflow:hidden}
+/* ===== PERBAIKAN FOTO PROFIL KOMENTAR, VERSI 2 (tempel di paling bawah bagian CSS / style.css) ===== */
+.av.sm{flex:none;margin-top:0;border-radius:50%;overflow:hidden;background-size:cover;background-position:center;background-repeat:no-repeat}
 .cmt .mt{flex-wrap:wrap;row-gap:2px}
 .cmt .mt span{white-space:nowrap}
