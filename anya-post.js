@@ -93,8 +93,10 @@ var POSTS=[
     false, "yudis pfp.jpg"]
   ]},
 
-  {img:
-  
+  {img:"z-post-230623.jpg", cap:"oh jadi ini ampli baru itu, bela-belain dateng ke sekolah padahal liburan demi nyobain btw ✌️",
+   likes: "1", time:"June 23, 2023", cm:[]},
+
+  {img:"z-post-160523.jpg", cap:"aduh sakit", likes:"", time:"May 16, 2023", cm:[]}
 ];
 
 var HIGH=[
