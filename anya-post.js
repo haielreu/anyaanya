@@ -9,12 +9,12 @@ var POSTS=[
     false,"yudis pfp.jpg"]
    ]},
    
-  {img:"z-post-130824-1.png", imgs:["z-post-130824-1.png", "z-post-130824-2", "z-post-130824-3"], 
+  {img:"z-post-130824-1.png", imgs:["z-post-130824-1.png", "z-post-130824-2.png", "z-post-130824-3.png"], 
    cap:"101% adrenaline",likes:"1",time:"August 13, 2024",
    cm:[
    ["yudis.wav","menyala apinya","119w","",
     [
-       ["0_3any4", "telat dua detik kosan kebakar 😹", "119w, "",[], false, "anya pfp.jpg"],
+       ["0_3any4", "telat dua detik kosan kebakar 😹", "119w",[], false, "anya pfp.jpg"],
        ["yudis.wav", "wkwk", "119w", "",[], false, "yudis pfp.jpg"]
     ],
     false, "yudis pfp.jpg"]
@@ -30,8 +30,15 @@ var POSTS=[
     false, "yudis pfp.jpg"   
    ]},
    
-  {img:"z-post-070524.jpg", cap:"pajak kelulusan",likes:"1",time:"1 week ago",
-   cm:[["college_friend","Send me the playlist","6d","1"]]},
+  {img:"z-post-070524.jpg", cap:"pajak kelulusan",likes:"1",time:"May 7, 2024",
+   cm:[
+   ["yudis.wav","buat aku mana","133w","",
+    [
+      ["0_3any4", "emang kamu lulus?", "133w", "", [], false, "anya pfp.jpg"], 
+      ["yudis.wav", "lulus lah, kurang ajar ya kamu", "133w", "", [], true, "yudis pfp.jpg"]     
+    ],
+    false, "yudis pfp.jpg"]
+   ]},
    
   {img:"",e:"🌿",c:"linear-gradient(135deg,#11998e,#38ef7d)",cap:"Morning walk.",likes:"976",time:"2 weeks ago",cm:[]},
   {img:"",e:"📚",c:"linear-gradient(135deg,#f6d365,#fda085)",cap:"So much homework.",likes:"423",time:"2 weeks ago",cm:[]},
