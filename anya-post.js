@@ -8,7 +8,7 @@ var POSTS=[
     ],
     false,"yudis pfp.jpg"]
    ]},
-   
+
   {img:"z-post-130824-1.png", imgs:["z-post-130824-1.png", "z-post-130824-2.png", "z-post-130824-3.png"], 
    cap:"101% adrenaline",likes:"1",time:"August 13, 2024",
    cm:[
@@ -40,7 +40,15 @@ var POSTS=[
     false, "yudis pfp.jpg"]
    ]},
    
-  {img:"",e:"🌿",c:"linear-gradient(135deg,#11998e,#38ef7d)",cap:"Morning walk.",likes:"976",time:"2 weeks ago",cm:[]},
+  {img:"z-post-roblok.jpg", cap:"duo meowing", likes:"1", time:"March 18, 2024",
+   cm:[
+   ["yudis.wav", "aku sudah menunggu momen ini", "140w", "",
+    [
+      ["0_3any4", "bersiaplah", "140w", "1", [], false, "anya pfp.jpg"]
+    ],
+    false "yudis pfp.jpg"]
+   ]},
+  
   {img:"",e:"📚",c:"linear-gradient(135deg,#f6d365,#fda085)",cap:"So much homework.",likes:"423",time:"2 weeks ago",cm:[]},
   {img:"",e:"🌧️",c:"linear-gradient(135deg,#4b6cb7,#182848)",cap:"Rain again.",likes:"1,502",time:"3 weeks ago",cm:[]},
   {img:"",e:"🍜",c:"linear-gradient(135deg,#fc4a1a,#f7b733)",cap:"Dinner.",likes:"715",time:"3 weeks ago",cm:[]},
