@@ -717,6 +717,25 @@ if(!app._d8){
     app.addEventListener(n,function(ev){var v=ev.target,w=v.closest&&v.closest(".vw");if(w&&v.videoHeight)w.style.aspectRatio=fitRatio(v.videoWidth,v.videoHeight)},true);
   });
        }
+function norm(c){
+  if(!Array.isArray(c))return c;
+  if(typeof c[3]==="boolean"){c[5]=c[3];c[3]=""}
+  if(typeof c[4]==="string"){c[6]=c[6]||c[4];c[4]=[]}
+  if(c[4]!==undefined&&!Array.isArray(c[4]))c[4]=[];
+  if(Array.isArray(c[4])&&c[4].length&&!Array.isArray(c[4][0]))c[4]=[c[4]];
+  return c;
+}
+function totalCm(p){return (p.cm||[]).reduce(function(a,c){norm(c);return a+1+(c[4]?c[4].length:0)},0)}
+function cmtHTML(c,isRep,key){
+  norm(c);
+  var rp=c[4]||[],lk=c[5],base=parseInt(c[3],10)||0,on=!!LK["c:"+key],n=base+(on?1:0);
+  var who=(c[0]===U.user)?U:{u:c[0],img:c[6]};
+  var h='<div class="cmt'+(isRep?' rep':'')+'">'+av(who,isRep?'xs':'sm')+'<div class="b"><p><b>'+esc(c[0])+'</b> '+esc(c[1])+'</p>'
+   +'<p class="mt"><span>'+esc(c[2]||'')+'</span>'+(lk?'<span class="lkd">'+av(U,'xxs').replace(/^<div/,'<span').replace(/<\/div>$/,'</span>')+'<i class="hm">♥</i></span>':'')
+   +'<span class="cn">'+(n>0?n+(n===1?' like':' likes'):'')+'</span><span>Reply</span></p>';
+  if(rp.length){h+='<button class="rp" data-n="'+rp.length+'"><span class="ln"></span><span class="lbl">'+repLabel(rp.length)+'</span></button><div class="replies" hidden>';rp.forEach(function(r,j){h+=cmtHTML(r,true,key+"."+j)});h+='</div>'}
+  return h+'</div><button class="lkc" data-ck="'+key+'" data-b="'+base+'" aria-label="Like">'+ic("heart",on?"red":"")+'</button></div>';
+       }
 draw();
 </script>
 </body>
