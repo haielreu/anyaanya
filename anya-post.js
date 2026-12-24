@@ -4,12 +4,12 @@
 var POSTS=[ // urutan: yang paling baru di atas
   {video:"z-post-280824.mp4",img:"z-post-280824.jpg", cap:"kangen banyak",likes:"1",time:"August 28, 2024",
    cm:[
-       ["yudis.wav",
-        "ayo jeming",
-        "August 28, 2024","",
-         ["0_3any4","gitarku di rumah 😔","August 28, 2024","",
-          ["yudis.wav", "pake punyaku", "August 28, 2024",true,"yudis pfp.jpg"], false, "anya pfp.jpg"],
-       false,"yudis pfp.jpg"]
+  ["yudis.wav","ayo jeming","August 28, 2024","",
+    [
+      ["0_3any4","gitarku di rumah 😔","August 28, 2024","",[],false,"anya pfp.jpg"],
+      ["yudis.wav","pake punyaku","August 28, 2024","",[],true,"yudis pfp.jpg"]
+    ],
+    false,"yudis pfp.jpg"]
    ]},
    
   {img:"",e:"☕",c:"linear-gradient(135deg,#c79081,#dfa579)",cap:"Coffee first, sanity later.",likes:"864",time:"4 days ago",
