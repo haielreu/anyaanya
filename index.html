@@ -667,10 +667,7 @@ if(!app._d5){
   app._d5=1;
   app.addEventListener("click",function(ev){var e=ev.target.closest(".hlm");if(e)openStory(+e.dataset.h,true)});
 }
-/* ===== LONCENG + TITIK TIGA DI PROFIL YUDIS, STORY YUDIS DI BERANDA (tempel tepat di atas baris draw(); paling bawah, setelah kode sebelumnya) =====
-   Isi story yudis di beranda: otomatis memakai sorotan pertamanya (YHIGH[0]).
-   Mau isi sendiri? Buat var YSTORY=[{img:"foto.jpg",time:"2h"},{video:"cerita.mp4",time:"1h"}]; di bagian data. */
-var YSEEN=false,YSTORYBADGE=true; /* YSTORYBADGE=false menghilangkan lencana hati pink */
+var YSEEN=false,YSTORYBADGE=true; 
 P.bell='<path d="M6 17v-5a6 6 0 0112 0v5l1.500 2h-15z"/><path d="M10 21a2 2 0 004 0"/>';
 function ystory(){return (typeof YSTORY!=="undefined"&&YSTORY.length)?YSTORY:(YHIGH.length?YHIGH[0].items:[])}
 function HL(){
@@ -702,6 +699,24 @@ if(!app._d7){
     if(e){YSEEN=true;var r=e.querySelector(".stw");if(r)r.classList.add("seen");openStory(0,"s")}
   });
 }
+function fitRatio(w,h){return Math.min(2,Math.max(.5,w/h))}
+function adaptPhotos(){
+  app.querySelectorAll("article > .photo").forEach(function(el){
+    var m=/url\(['"]?([^'")]+)/.exec(el.getAttribute("style")||"");if(!m)return;
+    var im=new Image();
+    im.onload=function(){el.style.aspectRatio=fitRatio(im.naturalWidth,im.naturalHeight)};
+    im.src=m[1];
+  });
+  app.querySelectorAll(".vw video").forEach(function(v){
+    if(v.videoHeight)v.closest(".vw").style.aspectRatio=fitRatio(v.videoWidth,v.videoHeight);
+  });
+}
+if(!app._d8){
+  app._d8=1;
+  ["loadedmetadata","loadeddata","canplay"].forEach(function(n){
+    app.addEventListener(n,function(ev){var v=ev.target,w=v.closest&&v.closest(".vw");if(w&&v.videoHeight)w.style.aspectRatio=fitRatio(v.videoWidth,v.videoHeight)},true);
+  });
+       }
 draw();
 </script>
 </body>
