@@ -14,7 +14,7 @@ var POSTS=[
    cm:[
    ["yudis.wav","menyala apinya","119w","",
     [
-       ["0_3any4", "telat dua detik kosan kebakar 😹", "119w",[], false, "anya pfp.jpg"],
+       ["0_3any4", "telat dua detik kosan kebakar 😹", "119w", "",[], false, "anya pfp.jpg"],
        ["yudis.wav", "wkwk", "119w", "",[], false, "yudis pfp.jpg"]
     ],
     false, "yudis pfp.jpg"]
@@ -27,7 +27,7 @@ var POSTS=[
     [
        ["0_3any4", "infokan lokasi", "120w", "1", [], false, "anya pfp.jpg"],
     ],
-    false, "yudis pfp.jpg"   
+    false, "yudis pfp.jpg"]
    ]},
    
   {img:"z-post-070524.jpg", cap:"pajak kelulusan",likes:"1",time:"May 7, 2024",
