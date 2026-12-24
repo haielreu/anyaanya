@@ -25,7 +25,7 @@ var POSTS=[
    cm:[
    ["yudis.wav", "jadwal besok di studio aku nya", "120w", "", 
     [
-       ["0_3any4", "infokan lokasi", "120w", "1", [], false, "anya pfp.jpg"],
+       ["0_3any4", "infokan lokasi", "120w", "1", [], false, "anya pfp.jpg"]
     ],
     false, "yudis pfp.jpg"]
    ]},
