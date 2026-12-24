@@ -1,22 +1,38 @@
-/* Format komentar:
-   ["username","isi komentar","waktu","jumlah suka",[balasan],disukaiPemilik,"fotoAvatar"]
-   Yang boleh dikosongkan di belakang: balasan, disukaiPemilik, fotoAvatar. Balasan memakai format yang sama. */
-var POSTS=[ // urutan: yang paling baru di atas
+var POSTS=[ 
   {video:"z-post-280824.mp4",img:"z-post-280824.jpg", cap:"kangen banyak",likes:"1",time:"August 28, 2024",
    cm:[
-  ["yudis.wav","ayo jeming","August 28, 2024","",
+  ["yudis.wav","ayo jeming","117w","",
     [
-      ["0_3any4","gitarku di rumah 😔","August 28, 2024","",[],false,"anya pfp.jpg"],
-      ["yudis.wav","pake punyaku","August 28, 2024","",[],true,"yudis pfp.jpg"]
+       ["0_3any4","gitarku di rumah 😔","117w","",[],false,"anya pfp.jpg"],
+       ["yudis.wav","pake punyaku","117w","",[],true,"yudis pfp.jpg"]
     ],
     false,"yudis pfp.jpg"]
    ]},
    
-  {img:"",e:"☕",c:"linear-gradient(135deg,#c79081,#dfa579)",cap:"Coffee first, sanity later.",likes:"864",time:"4 days ago",
-   cm:[["bestie","Coffee again 😂","3d","2"]]},
-  {img:"",e:"🌙",c:"linear-gradient(135deg,#0f2027,#2c5364)",cap:"Can't sleep.",likes:"2,031",time:"1 week ago",cm:[]},
-  {img:"",e:"🎧",c:"linear-gradient(135deg,#ff9a9e,#fad0c4)",cap:"This song again.",likes:"540",time:"1 week ago",
+  {img:"z-post-130824-1.png", imgs:["z-post-130824-1.png", "z-post-130824-2", "z-post-130824-3"], 
+   cap:"101% adrenaline",likes:"1",time:"August 13, 2024",
+   cm:[
+   ["yudis.wav","menyala apinya","119w","",
+    [
+       ["0_3any4", "telat dua detik kosan kebakar 😹", "119w, "",[], false, "anya pfp.jpg"],
+       ["yudis.wav", "wkwk", "119w", "",[], false, "yudis pfp.jpg"]
+    ],
+    false, "yudis pfp.jpg"]
+   ]},
+   
+  {img:"z-post-100824-1.jpg", imgs: ["z-post-100824-1.jpg", "z-post-100824-2.jpg"],
+   cap:"mantan agit nyoba magang (slide 2 bonus)",likes:"1",time:"August 10, 2024",
+   cm:[
+   ["yudis.wav", "jadwal besok di studio aku nya", "120w", "", 
+    [
+       ["0_3any4", "infokan lokasi", "120w", "1", [], false, "anya pfp.jpg"],
+    ],
+    false, "yudis pfp.jpg"   
+   ]},
+   
+  {img:"z-post-070524.jpg", cap:"pajak kelulusan",likes:"1",time:"1 week ago",
    cm:[["college_friend","Send me the playlist","6d","1"]]},
+   
   {img:"",e:"🌿",c:"linear-gradient(135deg,#11998e,#38ef7d)",cap:"Morning walk.",likes:"976",time:"2 weeks ago",cm:[]},
   {img:"",e:"📚",c:"linear-gradient(135deg,#f6d365,#fda085)",cap:"So much homework.",likes:"423",time:"2 weeks ago",cm:[]},
   {img:"",e:"🌧️",c:"linear-gradient(135deg,#4b6cb7,#182848)",cap:"Rain again.",likes:"1,502",time:"3 weeks ago",cm:[]},
