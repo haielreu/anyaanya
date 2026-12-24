@@ -2,8 +2,8 @@
    ["username","isi komentar","waktu","jumlah suka",[balasan],disukaiPemilik,"fotoAvatar"]
    Yang boleh dikosongkan di belakang: balasan, disukaiPemilik, fotoAvatar. Balasan memakai format yang sama. */
 var POSTS=[ // urutan: yang paling baru di atas
-  {img:"",e:"🌆",c:"linear-gradient(135deg,#667eea,#764ba2)",cap:"Evening in this city.",likes:"1,208",time:"2 days ago",
-   cm:[["bestie","So good!","1d","3",[["0_3any4w","Thanks 😆","1d","1"]],true],["college_friend","When are we going there again?","1d","1"]]},
+  {video:"z-post-280824.mp4",cap:"kangen banyak",likes:"1",time:"August 28, 2024",
+   cm:[["yudis.wav","So good!","1d","3",[["0_3any4w","Thanks 😆","1d","1"]],true],["college_friend","When are we going there again?","1d","1"]]},
   {img:"",e:"☕",c:"linear-gradient(135deg,#c79081,#dfa579)",cap:"Coffee first, sanity later.",likes:"864",time:"4 days ago",
    cm:[["bestie","Coffee again 😂","3d","2"]]},
   {img:"",e:"🌙",c:"linear-gradient(135deg,#0f2027,#2c5364)",cap:"Can't sleep.",likes:"2,031",time:"1 week ago",cm:[]},
