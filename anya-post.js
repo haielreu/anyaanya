@@ -46,12 +46,28 @@ var POSTS=[
     [
       ["0_3any4", "bersiaplah", "140w", "1", [], false, "anya pfp.jpg"]
     ],
-    false "yudis pfp.jpg"]
+    false, "yudis pfp.jpg"]
    ]},
   
-  {img:"",e:"📚",c:"linear-gradient(135deg,#f6d365,#fda085)",cap:"So much homework.",likes:"423",time:"2 weeks ago",cm:[]},
-  {img:"",e:"🌧️",c:"linear-gradient(135deg,#4b6cb7,#182848)",cap:"Rain again.",likes:"1,502",time:"3 weeks ago",cm:[]},
-  {img:"",e:"🍜",c:"linear-gradient(135deg,#fc4a1a,#f7b733)",cap:"Dinner.",likes:"715",time:"3 weeks ago",cm:[]},
+  {img:"z-post-241223.jpg", cap:"emm rewatch apa yh",likes:"1",time:"December 24, 2023",
+   cm:[
+   ["yudis.wav", "mau saran ga nya?", "153w", "",
+    [
+      ["0_3any4", "apa tuh?", "153w", "", [], false, "anya pfp.jpg"],
+      ["yudis.wav", "aot", "153w", "", [], false, "yudis pfp.jpg"], 
+      ["0_3any4", "gw tendang ya lu", "153w", "1", [], false, "anya pfp.jpg"],
+      ["yudis.wav", "😹", "153w", "", [], false, "yudis pfp.jpg"]
+    ],
+    false, "yudis pfp.jpg"]
+   ]},
+  
+  {img:"z-post-051123.jpg", cap:"sedih dikit latihan terakhir",likes:"1",time:"November 5, 2023",
+   cm:[
+   ["yudis.wav", "semangat perform nyanyan", "160w", "", [], true, "yudis pfp.jpg"]
+   ]},
+  
+  {img:"z-post-", cap:"Dinner.",likes:"715",time:"3 weeks ago",cm:[]},
+  
   {img:"",imgs:["foto1.jpg","foto2.jpg","foto3.jpg"],e:"🌆",c:"linear-gradient(135deg,#667eea,#764ba2)",cap:"Evening in this city.",likes:"3,320",time:"1 month ago",cm:[]}
 ];
 
