@@ -736,6 +736,9 @@ function cmtHTML(c,isRep,key){
   if(rp.length){h+='<button class="rp" data-n="'+rp.length+'"><span class="ln"></span><span class="lbl">'+repLabel(rp.length)+'</span></button><div class="replies" hidden>';rp.forEach(function(r,j){h+=cmtHTML(r,true,key+"."+j)});h+='</div>'}
   return h+'</div><button class="lkc" data-ck="'+key+'" data-b="'+base+'" aria-label="Like">'+ic("heart",on?"red":"")+'</button></div>';
        }
+var _pb=postBlock;
+postBlock=function(k,i,full){return _pb(k,i,full).replace(ic("cmt")+'<span>0</span>',ic("cmt"))};
+   
 draw();
 </script>
 </body>
